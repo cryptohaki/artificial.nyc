@@ -1,0 +1,998 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>artificial.nyc · studio</title>
+  <meta name="description" content="Amik Ahmad — product leader who designs, engineers, and ships AI-native products across capital and onchain markets." />
+  <meta name="color-scheme" content="dark light" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" />
+  <style>
+    :root {
+      --bg: #0a0a0b;
+      --fg: #ededed;
+      --fg-2: #9a9a9a;
+      --fg-3: #5a5a5a;
+      --line: #1f1f22;
+      --accent: #9acd32;
+      --c1: #ffd400; /* gold */
+      --c2: #00bfff; /* deepskyblue */
+      --c3: #9acd32; /* yellowgreen */
+      --c4: #ff1f8f; /* deeppink */
+      --rail: 6px;
+      --gutter: clamp(28px, 4vw, 56px);
+      --max: 1280px;
+      color-scheme: dark;
+    }
+
+    @media (prefers-color-scheme: light) {
+      :root {
+        --bg: #f6f5f3;
+        --fg: #111111;
+        --fg-2: #555555;
+        --fg-3: #9a9a9a;
+        --line: #e2e0dc;
+        color-scheme: light;
+      }
+    }
+
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--fg);
+      font-family: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+      font-size: 16px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ── layout ─────────────────────────────────────── */
+    .page {
+      position: relative;
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: clamp(48px, 8vh, 96px) var(--gutter) clamp(40px, 6vh, 72px) calc(var(--gutter) + var(--rail) + 28px);
+    }
+
+    /* ── the rail (amik.nyc DNA, vertical now) ─────── */
+    .rail {
+      position: fixed;
+      top: 0;
+      left: max(calc((100vw - var(--max)) / 2), 0px);
+      height: 100vh;
+      width: var(--rail);
+      padding-left: var(--gutter);
+      pointer-events: none;
+      z-index: 5;
+    }
+    .rail-inner {
+      width: var(--rail);
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+    }
+    .rail-inner span {
+      display: block;
+      width: 100%;
+      transform-origin: top;
+      animation: breathe 6s ease-in-out infinite;
+    }
+    .rail-inner span:nth-child(1) { background: var(--c1); flex: 25; animation-delay: 0s; }
+    .rail-inner span:nth-child(2) { background: var(--c2); flex: 17; animation-delay: 0.6s; }
+    .rail-inner span:nth-child(3) { background: var(--c3); flex: 36; animation-delay: 1.2s; }
+    .rail-inner span:nth-child(4) { background: var(--c4); flex: 22; animation-delay: 1.8s; }
+
+    @keyframes breathe {
+      0%, 100% { opacity: 0.78; }
+      50% { opacity: 1; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .rail-inner span { animation: none; opacity: 0.92; }
+      .ticker-track { animation: none; }
+    }
+
+    /* ── system row (wordmark + nav) ────────────────── */
+    header.top {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: clamp(24px, 4vw, 48px);
+      align-items: start;
+      margin-bottom: clamp(80px, 14vh, 160px);
+    }
+    .mark {
+      font-size: clamp(28px, 4.4vw, 44px);
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      line-height: 1;
+    }
+    .mark .dot { color: var(--accent); }
+    .mark .sub {
+      display: block;
+      margin-top: 14px;
+      font-family: "Geist Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+      font-size: 11px;
+      font-weight: 400;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--fg-2);
+    }
+
+    nav.links {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      align-items: flex-end;
+      padding-top: 8px;
+    }
+    nav.links a {
+      font-family: "Geist Mono", ui-monospace, monospace;
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--fg-2);
+      text-decoration: none;
+      transition: color 120ms ease;
+      display: inline-flex;
+      gap: 8px;
+      align-items: center;
+    }
+    nav.links a:hover { color: var(--fg); }
+    nav.links a .arrow { opacity: 0.5; transition: transform 200ms ease, opacity 120ms ease; }
+    nav.links a:hover .arrow { transform: translate(2px, -2px); opacity: 1; }
+
+    /* ── headline ───────────────────────────────────── */
+    .lede {
+      font-size: clamp(28px, 4.6vw, 44px);
+      line-height: 1.18;
+      letter-spacing: -0.015em;
+      font-weight: 400;
+      max-width: 26ch;
+      margin: 0 0 clamp(60px, 9vh, 100px);
+    }
+    .lede em {
+      font-style: normal;
+      color: var(--fg-2);
+    }
+
+    /* ── About paragraph block ──────────────────────── */
+    .bio {
+      max-width: 72ch;
+      font-size: 15px;
+      line-height: 1.65;
+      color: var(--fg);
+      margin: 0;
+    }
+    .bio p { margin: 0 0 1em; }
+    .bio p:last-child { margin-bottom: 0; }
+    .bio em.aside { color: var(--fg-2); font-style: normal; }
+    .bio .bio-lead {
+      font-size: clamp(17px, 1.6vw, 20px);
+      line-height: 1.55;
+      letter-spacing: -0.005em;
+      margin-bottom: 0.9em;
+    }
+    .bio .bio-lead + p:not(.bio-lead) { margin-top: 1.4em; }
+    .bio .bio-lead strong { font-weight: 500; }
+    .bio a {
+      color: var(--fg);
+      text-decoration: none;
+      border-bottom: 1px solid var(--accent);
+      transition: color 160ms ease;
+    }
+    .bio a:hover { color: var(--accent); }
+    .bio p:not(.bio-lead):not(:last-child) { color: var(--fg-2); }
+
+    /* ── section meta ───────────────────────────────── */
+    section { margin-bottom: clamp(56px, 9vh, 96px); }
+    .meta {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-family: "Geist Mono", ui-monospace, monospace;
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--fg-3);
+      margin-bottom: 28px;
+    }
+    .meta::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--line);
+    }
+
+    /* ── NOW strip ──────────────────────────────────── */
+    .now-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 6px;
+    }
+    .now-list li {
+      font-size: 16px;
+      line-height: 1.55;
+      color: var(--fg);
+      display: grid;
+      grid-template-columns: 14px 1fr;
+      gap: 14px;
+      align-items: baseline;
+    }
+    .now-list li::before {
+      content: "→";
+      color: var(--fg-3);
+      font-family: "Geist Mono", monospace;
+      font-size: 12px;
+    }
+
+    /* ── WORK cards (flexbox wrap, amik.nyc DNA) ───── */
+    .work-flex {
+      display: flex;
+      flex-wrap: wrap;
+      border-top: 1px solid var(--line);
+      border-left: 1px solid var(--line);
+    }
+    .work-cell {
+      flex: 0 0 25%;
+      min-width: 0;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      padding: 26px 22px 52px;
+      min-height: 220px;
+      border-right: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      color: var(--fg);
+      text-decoration: none;
+      transition: background-color 220ms ease;
+    }
+    a.work-cell:hover {
+      background: rgba(255, 255, 255, 0.03);
+    }
+    @media (prefers-color-scheme: light) {
+      a.work-cell:hover { background: rgba(0, 0, 0, 0.025); }
+    }
+    .work-cell .cell-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      font-family: "Geist Mono", ui-monospace, monospace;
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-bottom: 28px;
+    }
+    .work-cell .num { color: var(--fg-3); }
+    .work-cell .tag { color: var(--fg-2); white-space: nowrap; }
+    .work-cell .name {
+      font-size: clamp(17px, 1.9vw, 22px);
+      font-weight: 500;
+      letter-spacing: -0.015em;
+      line-height: 1.2;
+      margin: 0 0 10px;
+      transition: color 160ms ease;
+    }
+    a.work-cell:hover .name { color: var(--accent); }
+    .work-cell .desc {
+      margin: 0;
+      color: var(--fg-2);
+      font-size: 13px;
+      line-height: 1.55;
+    }
+    .work-cell .arr {
+      position: absolute;
+      bottom: 20px;
+      right: 22px;
+      font-family: "Geist Mono", monospace;
+      font-size: 14px;
+      color: var(--fg-3);
+      transition: transform 220ms ease, color 160ms ease;
+    }
+    a.work-cell:hover .arr {
+      transform: translate(3px, -3px);
+      color: var(--accent);
+    }
+    .work-cell .note {
+      position: absolute;
+      bottom: 20px;
+      right: 22px;
+      font-family: "Geist Mono", monospace;
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--fg-3);
+    }
+
+    @media (max-width: 1180px) {
+      .work-cell { flex-basis: 33.333%; }
+    }
+    @media (max-width: 880px) {
+      .work-cell { flex-basis: 50%; }
+    }
+    @media (max-width: 560px) {
+      .work-flex { border-left: none; }
+      .work-cell {
+        flex-basis: 100%;
+        border-right: none;
+        padding: 24px 0 50px;
+        min-height: 160px;
+      }
+      .work-cell .arr, .work-cell .note { right: 0; bottom: 18px; }
+    }
+
+    /* ── MEDIA filter chips + list ──────────────────── */
+    .media-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 24px;
+    }
+    .chip {
+      font-family: "Geist Mono", ui-monospace, monospace;
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 7px 13px 7px 14px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: transparent;
+      color: var(--fg-2);
+      cursor: pointer;
+      transition: color 160ms ease, border-color 160ms ease, background-color 160ms ease, transform 100ms ease;
+      font-weight: 400;
+    }
+    .chip:hover { color: var(--fg); border-color: var(--fg-2); }
+    .chip:active { transform: scale(0.97); }
+    .chip.is-active {
+      background: var(--fg);
+      color: var(--bg);
+      border-color: var(--fg);
+    }
+    .chip .count {
+      opacity: 0.5;
+      margin-left: 6px;
+      font-feature-settings: "tnum";
+    }
+    .chip.is-active .count { opacity: 0.65; }
+
+    .media-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      border-top: 1px solid var(--line);
+    }
+    .media-row { display: block; }
+    .media-row[hidden] { display: none; }
+    .media-row > :first-child {
+      display: grid;
+      grid-template-columns: 90px 1fr auto 16px;
+      gap: clamp(12px, 2vw, 28px);
+      align-items: baseline;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--line);
+      color: var(--fg);
+      text-decoration: none;
+      transition: padding 200ms ease;
+    }
+    .media-row > a:hover { padding-left: 12px; }
+    .media-row > a:hover .m-title { color: var(--accent); }
+    .media-row > a:hover .m-arr { transform: translate(3px, -3px); color: var(--accent); }
+    .media-row .m-date {
+      font-family: "Geist Mono", ui-monospace, monospace;
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      color: var(--fg-3);
+      font-feature-settings: "tnum";
+      white-space: nowrap;
+    }
+    .media-row .m-title {
+      font-size: 15px;
+      font-weight: 500;
+      letter-spacing: -0.005em;
+      transition: color 160ms ease;
+    }
+    .media-row .m-host {
+      font-family: "Geist Mono", ui-monospace, monospace;
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--fg-2);
+      white-space: nowrap;
+    }
+    .media-row .m-arr {
+      color: var(--fg-3);
+      font-family: "Geist Mono", monospace;
+      transition: transform 200ms ease, color 160ms ease;
+    }
+    .media-row > div .m-arr { color: var(--fg-3); opacity: 0.3; }
+    .media-row.has-quote > :first-child { border-bottom: none; padding-bottom: 8px; }
+    .media-row .m-quote {
+      margin: 0;
+      padding: 0 0 18px calc(90px + clamp(12px, 2vw, 28px));
+      border-bottom: 1px solid var(--line);
+    }
+    .media-row .m-quote p {
+      margin: 0;
+      max-width: 64ch;
+      padding-left: 14px;
+      border-left: 2px solid var(--accent);
+      font-size: 14px;
+      line-height: 1.55;
+      color: var(--fg-2);
+    }
+
+    @media (max-width: 640px) {
+      .media-row > :first-child {
+        grid-template-columns: 80px 1fr 14px;
+        grid-template-areas:
+          "date  title arr"
+          ".     host  arr";
+        row-gap: 4px;
+        padding: 14px 0;
+      }
+      .media-row .m-date  { grid-area: date; }
+      .media-row .m-title { grid-area: title; }
+      .media-row .m-host  { grid-area: host; white-space: normal; }
+      .media-row .m-arr   { grid-area: arr; align-self: start; }
+      .media-row .m-quote { padding-left: calc(80px + clamp(12px, 2vw, 28px)); }
+    }
+
+    /* view transitions for smooth filter animation */
+    @media (prefers-reduced-motion: no-preference) {
+      ::view-transition-old(*),
+      ::view-transition-new(*) {
+        animation-duration: 280ms;
+      }
+    }
+
+    /* ── disciplines ticker ─────────────────────────── */
+    .ticker {
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      overflow: hidden;
+      position: relative;
+      padding: 18px 0;
+      margin: 0 calc(-1 * var(--gutter) - var(--rail) - 28px) clamp(56px, 9vh, 96px);
+      padding-left: calc(var(--gutter) + var(--rail) + 28px);
+      padding-right: var(--gutter);
+    }
+    .ticker-track {
+      display: inline-flex;
+      gap: 48px;
+      white-space: nowrap;
+      animation: scroll 38s linear infinite;
+      font-family: "Geist Mono", monospace;
+      font-size: 12px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--fg-2);
+    }
+    .ticker-track span:nth-child(odd) { color: var(--fg); }
+    @keyframes scroll {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+
+    /* ── contact + colophon ─────────────────────────── */
+    .contact {
+      display: grid;
+      gap: 10px;
+      margin-bottom: clamp(56px, 9vh, 88px);
+    }
+    .contact a.email {
+      font-size: clamp(20px, 2.6vw, 26px);
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      color: var(--fg);
+      text-decoration: none;
+      width: max-content;
+      max-width: 100%;
+      border-bottom: 1px solid transparent;
+      transition: border-color 160ms ease, color 160ms ease;
+    }
+    .contact a.email:hover {
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+    .socials {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+    .socials a {
+      font-family: "Geist Mono", monospace;
+      font-size: 12px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--fg-2);
+      text-decoration: none;
+      transition: color 120ms ease;
+    }
+    .socials a:hover { color: var(--fg); }
+
+    footer.colophon {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 18px;
+      font-family: "Geist Mono", monospace;
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--fg-3);
+      border-top: 1px solid var(--line);
+      padding-top: 20px;
+    }
+    footer.colophon .sep { opacity: 0.5; }
+
+    /* ── focus ──────────────────────────────────────── */
+    a:focus-visible {
+      outline: 1px solid var(--accent);
+      outline-offset: 4px;
+      border-radius: 2px;
+    }
+
+    @media (max-width: 640px) {
+      header.top { grid-template-columns: 1fr; }
+      nav.links { flex-direction: row; align-items: flex-start; flex-wrap: wrap; gap: 14px; }
+      .rail { display: none; }
+      .page { padding-left: var(--gutter); padding-right: var(--gutter); }
+      .ticker { margin-left: calc(-1 * var(--gutter)); margin-right: calc(-1 * var(--gutter)); padding-left: var(--gutter); }
+    }
+  </style>
+</head>
+<body>
+  <aside class="rail" aria-hidden="true">
+    <div class="rail-inner">
+      <span></span><span></span><span></span><span></span>
+    </div>
+  </aside>
+
+  <main class="page">
+    <header class="top">
+      <div>
+        <h1 class="mark">artificial<span class="dot">.</span>nyc<span class="sub">studio · nyc · est. 2014</span></h1>
+      </div>
+      <nav class="links" aria-label="primary">
+        <a href="#work">Work <span class="arrow">↗</span></a>
+        <a href="#media">Media <span class="arrow">↗</span></a>
+        <a href="#now">Now <span class="arrow">↗</span></a>
+        <a href="mailto:amikahmad@gmail.com">Contact <span class="arrow">↗</span></a>
+      </nav>
+    </header>
+
+    <p class="lede">
+      Building at the edge of
+      <em>intelligence, capital,</em>
+      and design.
+    </p>
+
+    <section id="about" aria-labelledby="about-h">
+      <div class="meta" id="about-h">About</div>
+      <div class="bio">
+        <p class="bio-lead">Amik is a product leader who designs, engineers, and ships. He works across the whole stack of a product, from research and interaction design to production code, and builds AI-native: agents in the product and in his own workflow, so ideas reach users fast.</p>
+        <p class="bio-lead">Right now that goes into two builds. At <strong>AJURA Capital</strong>, a high-frequency trading fund he co-founded, he treats the fund itself as the product: structure, investor products, and the regulatory path. <a href="https://gunzscope.xyz" target="_blank" rel="noopener">GUNZscope</a> he designed and engineered solo: a live onchain indexer, enrichment pipeline, and public API for Off The Grid on Avalanche, and an AVAX Build Games finalist.</p>
+        <p>Before that, he led product across the crypto stack: an L1 taken from testnet to mainnet and TGE as Head of Product at Autonomys, where he set the AI ecosystem strategy; an MPC wallet at Kresus, where he ran product and design; and an institutional quant trading platform at Ridian.</p>
+        <p>His roots are in design and research. At Amazon he led UX engineering, co-founded the Amazon Blockchain Group, and built the Wizard of Oz research practice behind Alexa&rsquo;s early conversational UX. At One Medical (acq. Amazon, 2022), his clinical IoT R&amp;D helped drive a $65M raise led by J.P. Morgan. He has founded ventures (Moment Research, Cut Japan), worked on defense with Senator Robert Kerrey and on UNIQLO&rsquo;s global digital flagship at Razorfish, and was a principal at Medistem (acq. Precigen, 2014).</p>
+        <p>He holds a master&rsquo;s in Human&#8209;Computer Interaction from NYU, where he wrote his thesis on decentralized healthcare interoperability years before that was a category, and advises in the SVA Products of Design MFA program.</p>
+        <p><em class="aside">Avid boxing fan and skateboarder. Not at the same time.</em></p>
+      </div>
+    </section>
+
+    <section id="now" aria-labelledby="now-h">
+      <div class="meta" id="now-h">Now</div>
+      <ul class="now-list">
+        <li>Co-founding AJURA Capital, a high-frequency trading fund. I own the investor product layer, fund structure, and launch.</li>
+        <li>Building GUNZscope: live on-chain intelligence and a public API on Avalanche. AVAX Build Games finalist.</li>
+        <li>Team1 collaborator in the Avalanche ecosystem.</li>
+        <li>Advising founders shipping at the AI / fintech edge.</li>
+      </ul>
+    </section>
+
+    <section id="work" aria-labelledby="work-h">
+      <div class="meta" id="work-h">Work</div>
+      <div class="work-flex">
+
+        <div class="work-cell">
+          <div class="cell-meta"><span class="num">01</span><span class="tag">Capital · 2026</span></div>
+          <h3 class="name">AJURA Capital</h3>
+          <p class="desc">Co-founder and operating lead of a high-frequency trading fund. Fund structure, investor products, and regulatory path.</p>
+          <span class="note">Pre-launch</span>
+        </div>
+
+        <a class="work-cell" href="https://gunzscope.xyz" target="_blank" rel="noopener">
+          <div class="cell-meta"><span class="num">02</span><span class="tag">Onchain · 2026</span></div>
+          <h3 class="name">GUNZscope</h3>
+          <p class="desc">Live on-chain intelligence and public API for Off The Grid on Avalanche. AVAX Build Games finalist.</p>
+          <span class="arr" aria-hidden="true">↗</span>
+        </a>
+
+        <a class="work-cell" href="https://www.autonomys.xyz/solution" target="_blank" rel="noopener">
+          <div class="cell-meta"><span class="num">03</span><span class="tag">Protocol · 2024</span></div>
+          <h3 class="name">Autonomys</h3>
+          <p class="desc">Head of Product for a novel-consensus L1. Defined protocol primitives and the AI ecosystem strategy; doubled network transaction volume.</p>
+          <span class="arr" aria-hidden="true">↗</span>
+        </a>
+
+        <a class="work-cell" href="https://kresus.com" target="_blank" rel="noopener">
+          <div class="cell-meta"><span class="num">04</span><span class="tag">Wallet · 2023</span></div>
+          <h3 class="name">Kresus</h3>
+          <p class="desc">Head of Product &amp; Design for a mobile MPC wallet. ~4× faster onboarding, biometric auth with CLEAR, InstaWallet commerce.</p>
+          <span class="arr" aria-hidden="true">↗</span>
+        </a>
+
+        <a class="work-cell" href="https://www.whitepaper.mx/p/ridian" target="_blank" rel="noopener">
+          <div class="cell-meta"><span class="num">05</span><span class="tag">Trading · 2022</span></div>
+          <h3 class="name">Ridian</h3>
+          <p class="desc">Chief Product &amp; Design Officer. Institutional quant trading with exchange SSO; B2B clients included Bybit, Mercado Bitcoin, and Bitso.</p>
+          <span class="arr" aria-hidden="true">↗</span>
+        </a>
+
+        <a class="work-cell" href="https://momentresearch.io" target="_blank" rel="noopener">
+          <div class="cell-meta"><span class="num">06</span><span class="tag">Research · 2021</span></div>
+          <h3 class="name">Moment Research</h3>
+          <p class="desc">Real-time, data-driven contextual interaction. Reframing the relationship between people and money.</p>
+          <span class="arr" aria-hidden="true">↗</span>
+        </a>
+
+        <a class="work-cell" href="https://productsofdesign.sva.edu" target="_blank" rel="noopener">
+          <div class="cell-meta"><span class="num">07</span><span class="tag">Teaching · 2019</span></div>
+          <h3 class="name">SVA Products of Design</h3>
+          <p class="desc">Thesis advisor in the MFA program. AI, HealthTech, Fintech, Blockchain, Interaction Design.</p>
+          <span class="arr" aria-hidden="true">↗</span>
+        </a>
+
+        <div class="work-cell">
+          <div class="cell-meta"><span class="num">08</span><span class="tag">Systems · 2019</span></div>
+          <h3 class="name">Amazon / Design Systems</h3>
+          <p class="desc">Senior Mgr leading UX engineering on two design systems that eliminated design and technical debt.</p>
+        </div>
+
+        <div class="work-cell">
+          <div class="cell-meta"><span class="num">09</span><span class="tag">Hardware · 2018</span></div>
+          <h3 class="name">Amazon / Visual Occlusion</h3>
+          <p class="desc">Designed and fabricated novel hardware enabling eye-tracking and live user testing around regulatory hurdles.</p>
+        </div>
+
+        <div class="work-cell">
+          <div class="cell-meta"><span class="num">10</span><span class="tag">Defense · 2017</span></div>
+          <h3 class="name">Amazon / L2L</h3>
+          <p class="desc">Voice-command learning system with BD and Senator Robert Kerrey for the Department of Defense.</p>
+        </div>
+
+        <div class="work-cell">
+          <div class="cell-meta"><span class="num">11</span><span class="tag">AI · 2016</span></div>
+          <h3 class="name">Amazon / Alexa UXR WoZ</h3>
+          <p class="desc">Built Amazon&rsquo;s first Wizard of Oz UXR testing platform for Alexa&rsquo;s early conversational and IoT experiences.</p>
+        </div>
+
+        <a class="work-cell" href="https://onemedical.com" target="_blank" rel="noopener">
+          <div class="cell-meta"><span class="num">12</span><span class="tag">HealthTech · 2014</span></div>
+          <h3 class="name">One Medical Group</h3>
+          <p class="desc">Director, R&amp;D. Established One Medical&rsquo;s first Clinical IoT Vitals Sensing Array. Acquired by Amazon, 2022.</p>
+          <span class="arr" aria-hidden="true">↗</span>
+        </a>
+
+        <div class="work-cell">
+          <div class="cell-meta"><span class="num">13</span><span class="tag">Data Art · 2014</span></div>
+          <h3 class="name">Microsoft / Strata Hadoop</h3>
+          <p class="desc">Curated data art and visualization exhibit with globally recognized data artists.</p>
+        </div>
+
+        <div class="work-cell">
+          <div class="cell-meta"><span class="num">14</span><span class="tag">Speaking · 2013</span></div>
+          <h3 class="name">IGNITE &middot; Strata Rx</h3>
+          <p class="desc">&ldquo;Why Do Hospitals Have Gift Shops?&rdquo; Reframing patient needs and the whole-person model of care.</p>
+        </div>
+
+        <a class="work-cell" href="https://www.uniqlo.com" target="_blank" rel="noopener">
+          <div class="cell-meta"><span class="num">15</span><span class="tag">UX · 2012</span></div>
+          <h3 class="name">Razorfish / UNIQLO Flagship</h3>
+          <p class="desc">UX system design for the dynamic grid leading to the global launch of UNIQLO&rsquo;s digital flagship.</p>
+          <span class="arr" aria-hidden="true">↗</span>
+        </a>
+
+        <div class="work-cell">
+          <div class="cell-meta"><span class="num">16</span><span class="tag">Data Art · 2012</span></div>
+          <h3 class="name">Stop &amp; Frisk Data Viz</h3>
+          <p class="desc">Visualized racial bias in NYPD&rsquo;s Stop and Frisk practices using public data sets.</p>
+        </div>
+
+        <a class="work-cell" href="https://cutjapan.com" target="_blank" rel="noopener">
+          <div class="cell-meta"><span class="num">17</span><span class="tag">Founder · 2011</span></div>
+          <h3 class="name">Cut Japan</h3>
+          <p class="desc">Critical theory film site focused on contemporary Japanese cinema and transnational media.</p>
+          <span class="arr" aria-hidden="true">↗</span>
+        </a>
+
+        <div class="work-cell">
+          <div class="cell-meta"><span class="num">18</span><span class="tag">Design · 2010</span></div>
+          <h3 class="name">Reebok</h3>
+          <p class="desc">Campaign design for Reebok Running and Fitness.</p>
+        </div>
+
+        <a class="work-cell" href="https://precigen.com" target="_blank" rel="noopener">
+          <div class="cell-meta"><span class="num">19</span><span class="tag">HealthTech · 2008</span></div>
+          <h3 class="name">Medistem, Inc.</h3>
+          <p class="desc">Principal, HealthTech. Stem-cell therapies. Acquired by Precigen in 2014 for $26M.</p>
+          <span class="arr" aria-hidden="true">↗</span>
+        </a>
+
+      </div>
+    </section>
+
+    <section id="media" aria-labelledby="media-h">
+      <div class="meta" id="media-h">Media</div>
+      <div class="media-controls" role="tablist" aria-label="Filter media by topic">
+        <button class="chip is-active" type="button" data-filter="all" aria-pressed="true">All <span class="count">17</span></button>
+        <button class="chip" type="button" data-filter="depin" aria-pressed="false">DePIN <span class="count">5</span></button>
+        <button class="chip" type="button" data-filter="ai" aria-pressed="false">AI <span class="count">9</span></button>
+        <button class="chip" type="button" data-filter="crypto" aria-pressed="false">Crypto <span class="count">10</span></button>
+        <button class="chip" type="button" data-filter="defi" aria-pressed="false">DeFi <span class="count">2</span></button>
+      </div>
+      <ul class="media-list">
+
+        <li class="media-row" data-topics="crypto" style="view-transition-name: m0">
+          <a href="https://x.com/Team1USA_/status/2089345385084903509" target="_blank" rel="noopener">
+            <span class="m-date">2026·08·17</span>
+            <span class="m-title">Road to Avalanche Summit</span>
+            <span class="m-host">Crypto Mondays × Team1</span>
+            <span class="m-arr" aria-hidden="true">↗</span>
+          </a>
+        </li>
+
+        <li class="media-row" data-topics="ai crypto" style="view-transition-name: m1">
+          <div>
+            <span class="m-date">2025·07·30</span>
+            <span class="m-title">Decentralized AI</span>
+            <span class="m-host">Fireside Chat · Crypto Mondays</span>
+            <span class="m-arr" aria-hidden="true">·</span>
+          </div>
+        </li>
+
+        <li class="media-row has-quote" data-topics="ai crypto" style="view-transition-name: m2">
+          <a href="https://x.com/Arenaweb3/status/1938628601806463270" target="_blank" rel="noopener">
+            <span class="m-date">2025·06·27</span>
+            <span class="m-title">Real-World Applications of Crypto AI</span>
+            <span class="m-host">ArenaVS</span>
+            <span class="m-arr" aria-hidden="true">↗</span>
+          </a>
+          <blockquote class="m-quote"><p>&ldquo;Strategic investment that happens at the institutional level is typically not accessible to regular folks. AI has the ability to start bringing a lot of that sophisticated thinking to regular folks.&rdquo;</p></blockquote>
+        </li>
+
+        <li class="media-row has-quote" data-topics="depin" style="view-transition-name: m3">
+          <a href="https://x.com/i/broadcasts/1dRKZYeoLpQxB" target="_blank" rel="noopener">
+            <span class="m-date">2025·05·29</span>
+            <span class="m-title">Grow with DePIN</span>
+            <span class="m-host">Yog / Farmsent</span>
+            <span class="m-arr" aria-hidden="true">↗</span>
+          </a>
+          <blockquote class="m-quote"><p>&ldquo;Any new technology, whether it&rsquo;s AI or crypto or blockchain, always has this barrier initially, and we have to abstract away that complexity.&rdquo;</p></blockquote>
+        </li>
+
+        <li class="media-row" data-topics="ai crypto defi" style="view-transition-name: m16">
+          <a href="https://x.com/Arenaweb3/status/1925947254256320797" target="_blank" rel="noopener">
+            <span class="m-date">2025·05·23</span>
+            <span class="m-title">Autonomous Agents in DeFi: Can We Trust AI to Manage Our Wallets?</span>
+            <span class="m-host">ArenaVS</span>
+            <span class="m-arr" aria-hidden="true">↗</span>
+          </a>
+        </li>
+
+        <li class="media-row" data-topics="ai crypto" style="view-transition-name: m5">
+          <a href="https://x.com/wenaltseason/status/1923829674310041782" target="_blank" rel="noopener">
+            <span class="m-date">2025·05·17</span>
+            <span class="m-title">Will AI Narrative Take Over Crypto?</span>
+            <span class="m-host">Wen ALTSeason</span>
+            <span class="m-arr" aria-hidden="true">↗</span>
+          </a>
+        </li>
+
+        <li class="media-row" data-topics="ai crypto" style="view-transition-name: m4">
+          <a href="https://podcasts.apple.com/us/podcast/most-blockchains-not-built-for-ai-agents/id1727763913?i=1000708775245" target="_blank" rel="noopener">
+            <span class="m-date">2025·05·16</span>
+            <span class="m-title">Most Blockchains Aren&rsquo;t Built for AI Agents</span>
+            <span class="m-host">World Ledger · Coco Kee</span>
+            <span class="m-arr" aria-hidden="true">↗</span>
+          </a>
+        </li>
+
+        <li class="media-row" data-topics="crypto" style="view-transition-name: m6">
+          <a href="https://x.com/yaynetwork/status/1917124238076735741" target="_blank" rel="noopener">
+            <span class="m-date">2025·04·29</span>
+            <span class="m-title">The Founders Show</span>
+            <span class="m-host">YayNetwork</span>
+            <span class="m-arr" aria-hidden="true">↗</span>
+          </a>
+        </li>
+
+        <li class="media-row" data-topics="depin" style="view-transition-name: m7">
+          <a href="https://x.com/Farmsent_io/status/1904170526341554653" target="_blank" rel="noopener">
+            <span class="m-date">2025·03·24</span>
+            <span class="m-title">DePIN Compute: The Rise of Decentralized Computing Power</span>
+            <span class="m-host">Yog / Farmsent</span>
+            <span class="m-arr" aria-hidden="true">↗</span>
+          </a>
+        </li>
+
+        <li class="media-row" data-topics="depin" style="view-transition-name: m8">
+          <a href="https://x.com/i/broadcasts/1djGXVmnerkxZ" target="_blank" rel="noopener">
+            <span class="m-date">2025·03·20</span>
+            <span class="m-title">DePIN</span>
+            <span class="m-host">Yog / Farmsent</span>
+            <span class="m-arr" aria-hidden="true">↗</span>
+          </a>
+        </li>
+
+        <li class="media-row" data-topics="ai crypto" style="view-transition-name: m9">
+          <a href="https://x.com/Arenaweb3/status/1900577731995165173" target="_blank" rel="noopener">
+            <span class="m-date">2025·03·14</span>
+            <span class="m-title">Could AI Agents Run Web3</span>
+            <span class="m-host">ArenaVS</span>
+            <span class="m-arr" aria-hidden="true">↗</span>
+          </a>
+        </li>
+
+        <li class="media-row" data-topics="crypto defi" style="view-transition-name: m10">
+          <div>
+            <span class="m-date">2025·03·13</span>
+            <span class="m-title">ByBit Hack</span>
+            <span class="m-host">Genzio Media</span>
+            <span class="m-arr" aria-hidden="true">·</span>
+          </div>
+        </li>
+
+        <li class="media-row" data-topics="depin" style="view-transition-name: m11">
+          <a href="https://x.com/Hivemapper/status/1896916074236670085" target="_blank" rel="noopener">
+            <span class="m-date">2025·03·04</span>
+            <span class="m-title">How is DePIN Shaping Our Future</span>
+            <span class="m-host">HiveMapper</span>
+            <span class="m-arr" aria-hidden="true">↗</span>
+          </a>
+        </li>
+
+        <li class="media-row has-quote" data-topics="ai crypto" style="view-transition-name: m12">
+          <a href="https://x.com/EntityFinance/status/1885387492653678814" target="_blank" rel="noopener">
+            <span class="m-date">2025·01·31</span>
+            <span class="m-title">AI in Web3: Adding Real Value</span>
+            <span class="m-host">Alpha Series · Entity Finance</span>
+            <span class="m-arr" aria-hidden="true">↗</span>
+          </a>
+          <blockquote class="m-quote"><p>&ldquo;The next thing is really going to be utility, with a reduction in complexity that&rsquo;s really going to start to help us onboard the next billion people into crypto.&rdquo;</p></blockquote>
+        </li>
+
+        <li class="media-row" data-topics="ai" style="view-transition-name: m13">
+          <a href="https://x.com/AbdulazeezGhan1/status/1883908664698056742" target="_blank" rel="noopener">
+            <span class="m-date">2025·01·23</span>
+            <span class="m-title">AI Agents in Real Life</span>
+            <span class="m-host">Dormint AI</span>
+            <span class="m-arr" aria-hidden="true">↗</span>
+          </a>
+        </li>
+
+        <li class="media-row" data-topics="ai" style="view-transition-name: m14">
+          <a href="https://x.com/i/spaces/1MnxnDrZrLkGO" target="_blank" rel="noopener">
+            <span class="m-date">2024·10·24</span>
+            <span class="m-title">Fair AI &amp; Decentralized Data</span>
+            <span class="m-host">Pulsr</span>
+            <span class="m-arr" aria-hidden="true">↗</span>
+          </a>
+        </li>
+
+        <li class="media-row" data-topics="depin" style="view-transition-name: m15">
+          <a href="https://x.com/Arenaweb3/status/1844769561339445371" target="_blank" rel="noopener">
+            <span class="m-date">2024·10·11</span>
+            <span class="m-title">Who Profits in the DePIN Economy</span>
+            <span class="m-host">ArenaVS</span>
+            <span class="m-arr" aria-hidden="true">↗</span>
+          </a>
+        </li>
+
+      </ul>
+    </section>
+
+    <section id="art" aria-labelledby="art-h">
+      <div class="meta" id="art-h">Art</div>
+      <div class="work-flex">
+
+        <div class="work-cell">
+          <div class="cell-meta"><span class="num">01</span><span class="tag">Data Art · HealthTech</span></div>
+          <h3 class="name">Agency of Decay</h3>
+          <p class="desc">Interactive data viz translating time into negative space. Reframes a person&rsquo;s age to change behavior.</p>
+        </div>
+
+        <div class="work-cell">
+          <div class="cell-meta"><span class="num">02</span><span class="tag">Data Art</span></div>
+          <h3 class="name">Impermanence of Chaos</h3>
+          <p class="desc">Digital sakura tree L-system in Processing, with physics controlled by Richter-scale data.</p>
+        </div>
+
+      </div>
+    </section>
+
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker-track">
+        <span>Product</span><span>·</span><span>AI</span><span>·</span><span>Engineering</span><span>·</span><span>Design</span><span>·</span><span>Capital</span><span>·</span>
+        <span>Product</span><span>·</span><span>AI</span><span>·</span><span>Engineering</span><span>·</span><span>Design</span><span>·</span><span>Capital</span><span>·</span>
+        <span>Product</span><span>·</span><span>AI</span><span>·</span><span>Engineering</span><span>·</span><span>Design</span><span>·</span><span>Capital</span><span>·</span>
+      </div>
+    </div>
+
+    <section class="contact" aria-labelledby="contact-h">
+      <div class="meta" id="contact-h">Contact</div>
+      <a class="email" href="mailto:amikahmad@gmail.com">amikahmad@gmail.com</a>
+      <div class="socials">
+        <a href="https://twitter.com/amiknyc" target="_blank" rel="noopener">Twitter ↗</a>
+        <a href="https://t.me/amiknyc" target="_blank" rel="noopener">Telegram ↗</a>
+        <a href="https://github.com/amiknyc" target="_blank" rel="noopener">GitHub ↗</a>
+        <a href="https://www.linkedin.com/in/amiknyc" target="_blank" rel="noopener">LinkedIn ↗</a>
+      </div>
+    </section>
+
+    <footer class="colophon">
+      <span>artificial.nyc</span>
+      <span class="sep">·</span>
+      <span>nyc</span>
+      <span class="sep">·</span>
+      <span id="build">build 2026.10.11</span>
+      <span class="sep">·</span>
+      <span>v0.2</span>
+    </footer>
+  </main>
+
+  <script>
+    // colophon build stamp
+    (function () {
+      try {
+        var d = new Date();
+        var y = d.getFullYear();
+        var m = String(d.getMonth() + 1).padStart(2, '0');
+        var day = String(d.getDate()).padStart(2, '0');
+        document.getElementById('build').textContent = 'build ' + y + '.' + m + '.' + day;
+      } catch (e) {}
+    })();
+
+    // media filter, view-transition powered
+    (function () {
+      var chips = document.querySelectorAll('.chip');
+      var rows = document.querySelectorAll('.media-row');
+      if (!chips.length || !rows.length) return;
+
+      var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      function applyFilter(filter) {
+        rows.forEach(function (row) {
+          var topics = (row.dataset.topics || '').split(/\s+/);
+          var matches = filter === 'all' || topics.indexOf(filter) !== -1;
+          row.hidden = !matches;
+        });
+      }
+
+      chips.forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          var filter = chip.dataset.filter;
+          chips.forEach(function (c) {
+            var on = c === chip;
+            c.classList.toggle('is-active', on);
+            c.setAttribute('aria-pressed', String(on));
+          });
+
+          if (document.startViewTransition && !reduceMotion) {
+            document.startViewTransition(function () { applyFilter(filter); });
+          } else {
+            applyFilter(filter);
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

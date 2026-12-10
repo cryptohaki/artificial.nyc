@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Privacy Policies · artificial.nyc</title>
+  <meta name="description" content="Privacy policies for mailcal-hub and Clipfarm." />
+  <meta name="color-scheme" content="dark light" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" />
+  <style>
+    :root {
+      --bg: #0a0a0b;
+      --fg: #ededed;
+      --fg-2: #9a9a9a;
+      --fg-3: #5a5a5a;
+      --line: #1f1f22;
+      --accent: #9acd32;
+      --gutter: clamp(28px, 4vw, 56px);
+      color-scheme: dark;
+    }
+    @media (prefers-color-scheme: light) {
+      :root {
+        --bg: #f6f5f3;
+        --fg: #111111;
+        --fg-2: #555555;
+        --fg-3: #9a9a9a;
+        --line: #e2e0dc;
+        color-scheme: light;
+      }
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--fg);
+      font-family: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    .page {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: clamp(48px, 8vh, 96px) var(--gutter) clamp(40px, 6vh, 72px);
+    }
+    .home {
+      font-family: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--fg-2);
+      text-decoration: none;
+    }
+    .home:hover { color: var(--fg); }
+    .home .dot { color: var(--accent); }
+    h1 {
+      font-size: clamp(28px, 4.4vw, 40px);
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      margin: clamp(48px, 8vh, 80px) 0 12px;
+    }
+    .updated {
+      font-family: "Geist Mono", ui-monospace, monospace;
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--fg-3);
+      margin: 0 0 clamp(40px, 6vh, 64px);
+    }
+    h2.policy {
+      font-size: clamp(22px, 3vw, 28px);
+      font-weight: 500;
+      letter-spacing: -0.015em;
+      line-height: 1.2;
+      margin: clamp(56px, 9vh, 88px) 0 8px;
+      padding-top: 28px;
+      border-top: 1px solid var(--line);
+      scroll-margin-top: 24px;
+    }
+    h2.policy + .updated { margin-bottom: 32px; }
+    .toc { list-style: none; padding: 0; margin: 0 0 8px; display: grid; gap: 6px; }
+    .toc a { font-size: 15px; }
+    h3 {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-family: "Geist Mono", ui-monospace, monospace;
+      font-size: 11px;
+      font-weight: 400;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--fg-3);
+      margin: 40px 0 14px;
+    }
+    h3::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+    p { margin: 0 0 1em; }
+    a { color: var(--fg); text-decoration: none; border-bottom: 1px solid var(--accent); word-break: break-word; }
+    a:hover { color: var(--accent); }
+    a:focus-visible { outline: 1px solid var(--accent); outline-offset: 4px; border-radius: 2px; }
+    .home, .home:hover { border-bottom: none; }
+    footer {
+      margin-top: clamp(56px, 9vh, 88px);
+      border-top: 1px solid var(--line);
+      padding-top: 20px;
+      font-family: "Geist Mono", monospace;
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--fg-3);
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <a class="home" href="/">artificial<span class="dot">.</span>nyc</a>
+
+    <h1>Privacy Policies</h1>
+    <p class="updated">Last updated: November 18, 2026</p>
+
+    <ul class="toc">
+      <li><a href="#mailcal-hub">mailcal-hub</a></li>
+      <li><a href="#clipfarm">Clipfarm (YouTube uploads)</a></li>
+    </ul>
+
+    <h2 class="policy" id="mailcal-hub">mailcal-hub Privacy Policy</h2>
+    <p class="updated">Last updated: November 18, 2026</p>
+
+    <p>mailcal-hub is a personal tool built and used only by Amik Ahmad. It is not offered to the public and has no other users.</p>
+
+    <h3>What it accesses</h3>
+    <p>With my permission, mailcal-hub reads my own Gmail messages, my Google Calendar events, and my list of calendars. Access is read-only: it cannot send, delete, archive, label, or change any email or calendar event.</p>
+
+    <h3>How the data is used</h3>
+    <p>The data is used only to show me a summary of my own email and schedule, such as which messages need my attention and what is on my calendar.</p>
+
+    <h3>Where the data is stored</h3>
+    <p>mailcal-hub runs on my own computer. Sign-in tokens are stored in the operating system's secure credential store. Email and calendar data is not sold, shared, or transferred to anyone, and is not used for advertising.</p>
+
+    <h3>Google API Services</h3>
+    <p>mailcal-hub's use and transfer of information received from Google APIs adheres to the <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener">Google API Services User Data Policy</a>, including the Limited Use requirements.</p>
+
+    <h3>Revoking access</h3>
+    <p>Access can be removed at any time at <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener">https://myaccount.google.com/permissions</a>.</p>
+
+    <h3>Contact</h3>
+    <p><a href="mailto:amikahmad@gmail.com">amikahmad@gmail.com</a></p>
+
+    <h2 class="policy" id="clipfarm">Clipfarm (YouTube uploads)</h2>
+    <p class="updated">Last updated: November 18, 2026</p>
+
+    <p>Clipfarm is a private desktop tool used by the owner of The Heist Feed (@theheistfeed) to upload short gameplay clips to their own YouTube channel. It is not offered to the public.</p>
+
+    <h3>What it accesses</h3>
+    <p>When the channel owner signs in with Google, Clipfarm asks for permission to upload and manage videos on that owner's YouTube channel. It uses this only to upload clips the owner has approved and to set their titles, descriptions, and tags.</p>
+
+    <h3>What it stores</h3>
+    <p>The sign-in token is stored only on the owner's own computer. Clipfarm does not run a server, does not collect data about anyone else, and does not sell, share, or transfer any Google user data.</p>
+
+    <h3>Google API Services</h3>
+    <p>Clipfarm's use of information received from Google APIs adheres to the <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener">Google API Services User Data Policy</a>, including the Limited Use requirements. Clipfarm uses YouTube API Services, so the <a href="https://www.youtube.com/t/terms" target="_blank" rel="noopener">YouTube Terms of Service</a> and the <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Privacy Policy</a> also apply.</p>
+
+    <h3>Removing access</h3>
+    <p>You can revoke Clipfarm's access at any time at <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener">https://myaccount.google.com/permissions</a>.</p>
+
+    <h3>Contact</h3>
+    <p><a href="mailto:theheistfeed@proton.me">theheistfeed@proton.me</a></p>
+
+    <footer>artificial.nyc · nyc</footer>
+  </main>
+</body>
+</html>
